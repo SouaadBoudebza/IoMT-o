@@ -1,0 +1,1099 @@
+<?xml version="1.0"?>
+<rdf:RDF xmlns="https://w3id.org/iomt-o#"
+     xml:base="https://w3id.org/iomt-o"
+     xmlns:iomt-o="https://w3id.org/iomt-o/"
+     xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+     xmlns:terms="http://purl.org/dc/terms/"
+     xmlns:owl="http://www.w3.org/2002/07/owl#"
+     xmlns:swrlb="http://www.w3.org/2003/11/swrlb#"
+     xmlns:swrl="http://www.w3.org/2003/11/swrl#"
+     xmlns:xsd="http://www.w3.org/2001/XMLSchema#"
+     xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
+     xmlns:sosa="http://www.w3.org/ns/sosa/"
+     xmlns:ssn="http://www.w3.org/ns/ssn/">
+    <owl:Ontology rdf:about="https://w3id.org/iomt-o">
+        <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">IoMT-o: ontology for the Internet of Medical Things (reuses SOSA/SSN, W3C ORG and the Human Disease Ontology).</rdfs:comment>
+        <owl:imports rdf:resource="http://www.w3.org/ns/org"/>
+        <owl:imports rdf:resource="http://www.w3.org/ns/sosa/"/>
+        <owl:imports rdf:resource="http://www.w3.org/ns/ssn/"/>
+        <owl:imports rdf:resource="https://w3id.org/iomt-o/do-module"/>
+    </owl:Ontology>
+    
+
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // Annotation properties
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+    
+
+
+    <!-- http://purl.org/dc/terms/creator -->
+
+    <owl:AnnotationProperty rdf:about="http://purl.org/dc/terms/creator"/>
+    
+
+
+    <!-- http://purl.org/dc/terms/description -->
+
+    <owl:AnnotationProperty rdf:about="http://purl.org/dc/terms/description"/>
+    
+
+
+    <!-- http://purl.org/dc/terms/title -->
+
+    <owl:AnnotationProperty rdf:about="http://purl.org/dc/terms/title"/>
+    
+
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // Object Properties
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+    
+
+
+    <!-- http://www.w3.org/ns/sosa/actsOnProperty -->
+
+    <owl:ObjectProperty rdf:about="http://www.w3.org/ns/sosa/actsOnProperty">
+        <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">actsOnProperty</rdfs:label>
+        <rdfs:range rdf:resource="https://w3id.org/iomt-o/Medical-Actuatable-Property"/>
+        <rdfs:domain rdf:resource="https://w3id.org/iomt-o/Medical-Actuator"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.w3.org/ns/sosa/hosts -->
+
+    <owl:ObjectProperty rdf:about="http://www.w3.org/ns/sosa/hosts">
+        <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">hosts</rdfs:label>
+        <rdfs:domain rdf:resource="https://w3id.org/iomt-o/Connected-Medical-Device"/>
+        <rdfs:range>
+            <owl:Class>
+                <owl:unionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="https://w3id.org/iomt-o/Medical-Actuator"/>
+                    <rdf:Description rdf:about="https://w3id.org/iomt-o/Medical-Sensor"/>
+                </owl:unionOf>
+            </owl:Class>
+        </rdfs:range>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.w3.org/ns/sosa/observes -->
+
+    <owl:ObjectProperty rdf:about="http://www.w3.org/ns/sosa/observes">
+        <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">observes</rdfs:label>
+        <rdfs:range rdf:resource="https://w3id.org/iomt-o/Medical-Observable-Property"/>
+        <rdfs:domain rdf:resource="https://w3id.org/iomt-o/Medical-Sensor"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.w3.org/ns/ssn/hasInput -->
+
+    <owl:ObjectProperty rdf:about="http://www.w3.org/ns/ssn/hasInput">
+        <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">hasInput</rdfs:label>
+        <rdfs:domain rdf:resource="https://w3id.org/iomt-o/IoMT-Service"/>
+        <rdfs:range rdf:resource="https://w3id.org/iomt-o/Medical-Observable-Property"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.w3.org/ns/ssn/hasOutput -->
+
+    <owl:ObjectProperty rdf:about="http://www.w3.org/ns/ssn/hasOutput">
+        <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">hasOutput</rdfs:label>
+        <rdfs:domain rdf:resource="https://w3id.org/iomt-o/IoMT-Service"/>
+        <rdfs:range rdf:resource="https://w3id.org/iomt-o/Medical-Measurable-Property"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.w3.org/ns/ssn/implements -->
+
+    <owl:ObjectProperty rdf:about="http://www.w3.org/ns/ssn/implements">
+        <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">implements</rdfs:label>
+        <rdfs:range rdf:resource="https://w3id.org/iomt-o/IoMT-Service"/>
+        <rdfs:domain rdf:resource="https://w3id.org/iomt-o/Medical-Sensor"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- https://w3id.org/iomt-o/applicableFor -->
+
+    <owl:ObjectProperty rdf:about="https://w3id.org/iomt-o/applicableFor">
+        <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">applicableFor</rdfs:label>
+        <rdfs:range rdf:resource="https://w3id.org/iomt-o/Disease"/>
+        <rdfs:domain>
+            <owl:Class>
+                <owl:unionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="https://w3id.org/iomt-o/IoMT-Service"/>
+                    <rdf:Description rdf:about="https://w3id.org/iomt-o/SmartMedicalService"/>
+                </owl:unionOf>
+            </owl:Class>
+        </rdfs:domain>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- https://w3id.org/iomt-o/has_correlation -->
+
+    <owl:ObjectProperty rdf:about="https://w3id.org/iomt-o/has_correlation">
+        <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">has_correlation</rdfs:label>
+        <rdfs:range rdf:resource="https://w3id.org/iomt-o/Disease"/>
+        <rdfs:domain rdf:resource="https://w3id.org/iomt-o/Medical-Observable-Property"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- https://w3id.org/iomt-o/is_indicator -->
+
+    <owl:ObjectProperty rdf:about="https://w3id.org/iomt-o/is_indicator">
+        <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">is_indicator</rdfs:label>
+        <rdfs:range rdf:resource="https://w3id.org/iomt-o/Disease"/>
+        <rdfs:domain rdf:resource="https://w3id.org/iomt-o/Medical-Measurable-Property"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- https://w3id.org/iomt-o/provides -->
+
+    <owl:ObjectProperty rdf:about="https://w3id.org/iomt-o/provides">
+        <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">provides</rdfs:label>
+        <rdfs:domain rdf:resource="https://w3id.org/iomt-o/Healthcare-Organization"/>
+        <rdfs:range rdf:resource="https://w3id.org/iomt-o/SmartMedicalService"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- https://w3id.org/iomt-o/recommendedFor -->
+
+    <owl:ObjectProperty rdf:about="https://w3id.org/iomt-o/recommendedFor">
+        <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">recommendedFor</rdfs:label>
+        <rdfs:domain rdf:resource="https://w3id.org/iomt-o/Connected-Medical-Device"/>
+        <rdfs:range rdf:resource="https://w3id.org/iomt-o/Disease"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- https://w3id.org/iomt-o/treats -->
+
+    <owl:ObjectProperty rdf:about="https://w3id.org/iomt-o/treats">
+        <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">treats</rdfs:label>
+        <rdfs:range rdf:resource="https://w3id.org/iomt-o/Disease"/>
+        <rdfs:domain rdf:resource="https://w3id.org/iomt-o/SmartMedicalService"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- https://w3id.org/iomt-o/used_for -->
+
+    <owl:ObjectProperty rdf:about="https://w3id.org/iomt-o/used_for">
+        <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">used_for</rdfs:label>
+        <rdfs:domain rdf:resource="https://w3id.org/iomt-o/Connected-Medical-Device"/>
+        <rdfs:range rdf:resource="https://w3id.org/iomt-o/Disease"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- https://w3id.org/iomt-o/uses_MCD -->
+
+    <owl:ObjectProperty rdf:about="https://w3id.org/iomt-o/uses_MCD">
+        <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">uses_MCD</rdfs:label>
+        <rdfs:range rdf:resource="https://w3id.org/iomt-o/Connected-Medical-Device"/>
+        <rdfs:domain rdf:resource="https://w3id.org/iomt-o/SmartMedicalService"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // Data properties
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+    
+
+
+    <!-- https://w3id.org/iomt-o/Qos -->
+
+    <owl:DatatypeProperty rdf:about="https://w3id.org/iomt-o/Qos">
+        <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Qos</rdfs:label>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+        <rdfs:domain rdf:resource="https://w3id.org/iomt-o/IoMT-Service"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- https://w3id.org/iomt-o/hasLocation -->
+
+    <owl:DatatypeProperty rdf:about="https://w3id.org/iomt-o/hasLocation">
+        <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">hasLocation</rdfs:label>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+        <rdfs:domain rdf:resource="https://w3id.org/iomt-o/Connected-Medical-Device"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- https://w3id.org/iomt-o/hasProtocol -->
+
+    <owl:DatatypeProperty rdf:about="https://w3id.org/iomt-o/hasProtocol">
+        <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">hasProtocol</rdfs:label>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+        <rdfs:domain rdf:resource="https://w3id.org/iomt-o/Connected-Medical-Device"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- https://w3id.org/iomt-o/hasType -->
+
+    <owl:DatatypeProperty rdf:about="https://w3id.org/iomt-o/hasType">
+        <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">hasType</rdfs:label>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+        <rdfs:domain rdf:resource="https://w3id.org/iomt-o/Connected-Medical-Device"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- https://w3id.org/iomt-o/serviceType -->
+
+    <owl:DatatypeProperty rdf:about="https://w3id.org/iomt-o/serviceType">
+        <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">serviceType</rdfs:label>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+        <rdfs:domain rdf:resource="https://w3id.org/iomt-o/IoMT-Service"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- https://w3id.org/iomt-o/typeProtocol -->
+
+    <owl:DatatypeProperty rdf:about="https://w3id.org/iomt-o/typeProtocol">
+        <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">typeProtocol</rdfs:label>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+        <rdfs:domain rdf:resource="https://w3id.org/iomt-o/IoMT-Service"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // Classes
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+    
+
+
+    <!-- http://www.w3.org/ns/org#Organization -->
+
+    <owl:Class rdf:about="http://www.w3.org/ns/org#Organization">
+        <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.w3.org/ns/sosa/ActuatableProperty -->
+
+    <owl:Class rdf:about="http://www.w3.org/ns/sosa/ActuatableProperty">
+        <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.w3.org/ns/sosa/Actuator -->
+
+    <owl:Class rdf:about="http://www.w3.org/ns/sosa/Actuator">
+        <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.w3.org/ns/sosa/ObservableProperty -->
+
+    <owl:Class rdf:about="http://www.w3.org/ns/sosa/ObservableProperty">
+        <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.w3.org/ns/sosa/Platform -->
+
+    <owl:Class rdf:about="http://www.w3.org/ns/sosa/Platform">
+        <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.w3.org/ns/sosa/Procedure -->
+
+    <owl:Class rdf:about="http://www.w3.org/ns/sosa/Procedure">
+        <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.w3.org/ns/sosa/Sensor -->
+
+    <owl:Class rdf:about="http://www.w3.org/ns/sosa/Sensor">
+        <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.w3.org/ns/ssn/Property -->
+
+    <owl:Class rdf:about="http://www.w3.org/ns/ssn/Property">
+        <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+    </owl:Class>
+    
+
+
+    <!-- https://w3id.org/iomt-o/Connected-Medical-Device -->
+
+    <owl:Class rdf:about="https://w3id.org/iomt-o/Connected-Medical-Device">
+        <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Connected Medical Device</rdfs:label>
+        <rdfs:subClassOf rdf:resource="http://www.w3.org/ns/sosa/Platform"/>
+    </owl:Class>
+    
+
+
+    <!-- https://w3id.org/iomt-o/Disease -->
+
+    <owl:Class rdf:about="https://w3id.org/iomt-o/Disease">
+        <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Disease</rdfs:label>
+        <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+        <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Diseases are individuals typed Disease and linked to the Human Disease Ontology (DOID) via owl:sameAs-style identifiers.</rdfs:comment>
+    </owl:Class>
+    
+
+
+    <!-- https://w3id.org/iomt-o/Healthcare-Organization -->
+
+    <owl:Class rdf:about="https://w3id.org/iomt-o/Healthcare-Organization">
+        <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Healthcare Organization</rdfs:label>
+        <rdfs:subClassOf rdf:resource="http://www.w3.org/ns/org#Organization"/>
+    </owl:Class>
+    
+
+
+    <!-- https://w3id.org/iomt-o/IoMT-Service -->
+
+    <owl:Class rdf:about="https://w3id.org/iomt-o/IoMT-Service">
+        <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">IoMT Service</rdfs:label>
+        <rdfs:subClassOf rdf:resource="http://www.w3.org/ns/sosa/Procedure"/>
+        <owl:disjointWith rdf:resource="https://w3id.org/iomt-o/SmartMedicalService"/>
+    </owl:Class>
+    
+
+
+    <!-- https://w3id.org/iomt-o/Medical-Actuatable-Property -->
+
+    <owl:Class rdf:about="https://w3id.org/iomt-o/Medical-Actuatable-Property">
+        <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Medical Actuatable Property</rdfs:label>
+        <rdfs:subClassOf rdf:resource="http://www.w3.org/ns/sosa/ActuatableProperty"/>
+    </owl:Class>
+    
+
+
+    <!-- https://w3id.org/iomt-o/Medical-Actuator -->
+
+    <owl:Class rdf:about="https://w3id.org/iomt-o/Medical-Actuator">
+        <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Medical Actuator</rdfs:label>
+        <rdfs:subClassOf rdf:resource="http://www.w3.org/ns/sosa/Actuator"/>
+    </owl:Class>
+    
+
+
+    <!-- https://w3id.org/iomt-o/Medical-Measurable-Property -->
+
+    <owl:Class rdf:about="https://w3id.org/iomt-o/Medical-Measurable-Property">
+        <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Medical Measurable Property</rdfs:label>
+        <rdfs:subClassOf rdf:resource="http://www.w3.org/ns/ssn/Property"/>
+    </owl:Class>
+    
+
+
+    <!-- https://w3id.org/iomt-o/Medical-Observable-Property -->
+
+    <owl:Class rdf:about="https://w3id.org/iomt-o/Medical-Observable-Property">
+        <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Medical Observable Property</rdfs:label>
+        <rdfs:subClassOf rdf:resource="http://www.w3.org/ns/sosa/ObservableProperty"/>
+    </owl:Class>
+    
+
+
+    <!-- https://w3id.org/iomt-o/Medical-Sensor -->
+
+    <owl:Class rdf:about="https://w3id.org/iomt-o/Medical-Sensor">
+        <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Medical Sensor</rdfs:label>
+        <rdfs:subClassOf rdf:resource="http://www.w3.org/ns/sosa/Sensor"/>
+    </owl:Class>
+    
+
+
+    <!-- https://w3id.org/iomt-o/SmartMedicalService -->
+
+    <owl:Class rdf:about="https://w3id.org/iomt-o/SmartMedicalService">
+        <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Smart Medical Service</rdfs:label>
+        <rdfs:subClassOf rdf:resource="http://www.w3.org/ns/sosa/Procedure"/>
+    </owl:Class>
+    
+
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // Individuals
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+    
+
+
+    <!-- http://purl.obolibrary.org/obo/DOID_1826 -->
+
+    <owl:NamedIndividual rdf:about="http://purl.obolibrary.org/obo/DOID_1826"/>
+    
+
+
+    <!-- http://purl.obolibrary.org/obo/DOID_3083 -->
+
+    <owl:NamedIndividual rdf:about="http://purl.obolibrary.org/obo/DOID_3083"/>
+    
+
+
+    <!-- http://purl.obolibrary.org/obo/DOID_535 -->
+
+    <owl:NamedIndividual rdf:about="http://purl.obolibrary.org/obo/DOID_535"/>
+    
+
+
+    <!-- http://purl.obolibrary.org/obo/DOID_9351 -->
+
+    <owl:NamedIndividual rdf:about="http://purl.obolibrary.org/obo/DOID_9351"/>
+    
+
+
+    <!-- https://w3id.org/iomt-o/BedAccelerometer -->
+
+    <owl:NamedIndividual rdf:about="https://w3id.org/iomt-o/BedAccelerometer">
+        <rdf:type rdf:resource="https://w3id.org/iomt-o/Medical-Sensor"/>
+        <sosa:observes rdf:resource="https://w3id.org/iomt-o/BodyMovement"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- https://w3id.org/iomt-o/BedsideMonitor -->
+
+    <owl:NamedIndividual rdf:about="https://w3id.org/iomt-o/BedsideMonitor">
+        <rdf:type rdf:resource="https://w3id.org/iomt-o/Connected-Medical-Device"/>
+        <iomt-o:hasProtocol rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Bluetooth</iomt-o:hasProtocol>
+        <iomt-o:hasType rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Stationary</iomt-o:hasType>
+        <iomt-o:hasLocation rdf:datatype="http://www.w3.org/2001/XMLSchema#string">bed</iomt-o:hasLocation>
+        <sosa:hosts rdf:resource="https://w3id.org/iomt-o/BedAccelerometer"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- https://w3id.org/iomt-o/BloodGlucose -->
+
+    <owl:NamedIndividual rdf:about="https://w3id.org/iomt-o/BloodGlucose">
+        <rdf:type rdf:resource="https://w3id.org/iomt-o/Medical-Observable-Property"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- https://w3id.org/iomt-o/BodyMovement -->
+
+    <owl:NamedIndividual rdf:about="https://w3id.org/iomt-o/BodyMovement">
+        <rdf:type rdf:resource="https://w3id.org/iomt-o/Medical-Observable-Property"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- https://w3id.org/iomt-o/DiabetesIndicator -->
+
+    <owl:NamedIndividual rdf:about="https://w3id.org/iomt-o/DiabetesIndicator">
+        <rdf:type rdf:resource="https://w3id.org/iomt-o/Medical-Measurable-Property"/>
+        <iomt-o:is_indicator rdf:resource="http://purl.obolibrary.org/obo/DOID_9351"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- https://w3id.org/iomt-o/DiabetesMonitoringService -->
+
+    <owl:NamedIndividual rdf:about="https://w3id.org/iomt-o/DiabetesMonitoringService">
+        <rdf:type rdf:resource="https://w3id.org/iomt-o/SmartMedicalService"/>
+        <iomt-o:treats rdf:resource="http://purl.obolibrary.org/obo/DOID_9351"/>
+        <iomt-o:uses_MCD rdf:resource="https://w3id.org/iomt-o/GlucoseMonitor"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- https://w3id.org/iomt-o/DiabetesProcessingService -->
+
+    <owl:NamedIndividual rdf:about="https://w3id.org/iomt-o/DiabetesProcessingService">
+        <rdf:type rdf:resource="https://w3id.org/iomt-o/IoMT-Service"/>
+        <iomt-o:Qos rdf:datatype="http://www.w3.org/2001/XMLSchema#string">High</iomt-o:Qos>
+        <iomt-o:typeProtocol rdf:datatype="http://www.w3.org/2001/XMLSchema#string">WiFi</iomt-o:typeProtocol>
+        <ssn:hasInput rdf:resource="https://w3id.org/iomt-o/BloodGlucose"/>
+        <ssn:hasOutput rdf:resource="https://w3id.org/iomt-o/DiabetesIndicator"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- https://w3id.org/iomt-o/Fall -->
+
+    <owl:NamedIndividual rdf:about="https://w3id.org/iomt-o/Fall">
+        <rdf:type rdf:resource="https://w3id.org/iomt-o/Medical-Measurable-Property"/>
+        <iomt-o:is_indicator rdf:resource="http://purl.obolibrary.org/obo/DOID_1826"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- https://w3id.org/iomt-o/FallDetectionService -->
+
+    <owl:NamedIndividual rdf:about="https://w3id.org/iomt-o/FallDetectionService">
+        <rdf:type rdf:resource="https://w3id.org/iomt-o/IoMT-Service"/>
+        <iomt-o:typeProtocol rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Bluetooth</iomt-o:typeProtocol>
+        <iomt-o:Qos rdf:datatype="http://www.w3.org/2001/XMLSchema#string">High</iomt-o:Qos>
+        <ssn:hasInput rdf:resource="https://w3id.org/iomt-o/BodyMovement"/>
+        <ssn:hasOutput rdf:resource="https://w3id.org/iomt-o/Fall"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- https://w3id.org/iomt-o/GeneralHospital -->
+
+    <owl:NamedIndividual rdf:about="https://w3id.org/iomt-o/GeneralHospital">
+        <rdf:type rdf:resource="https://w3id.org/iomt-o/Healthcare-Organization"/>
+        <iomt-o:provides rdf:resource="https://w3id.org/iomt-o/DiabetesMonitoringService"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- https://w3id.org/iomt-o/GlucoseMonitor -->
+
+    <owl:NamedIndividual rdf:about="https://w3id.org/iomt-o/GlucoseMonitor">
+        <rdf:type rdf:resource="https://w3id.org/iomt-o/Connected-Medical-Device"/>
+        <iomt-o:hasType rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Wearable</iomt-o:hasType>
+        <iomt-o:hasProtocol rdf:datatype="http://www.w3.org/2001/XMLSchema#string">WiFi</iomt-o:hasProtocol>
+        <iomt-o:hasLocation rdf:datatype="http://www.w3.org/2001/XMLSchema#string">arm</iomt-o:hasLocation>
+        <sosa:hosts rdf:resource="https://w3id.org/iomt-o/GlucoseSensor"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- https://w3id.org/iomt-o/GlucoseSensor -->
+
+    <owl:NamedIndividual rdf:about="https://w3id.org/iomt-o/GlucoseSensor">
+        <rdf:type rdf:resource="https://w3id.org/iomt-o/Medical-Sensor"/>
+        <sosa:observes rdf:resource="https://w3id.org/iomt-o/BloodGlucose"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- https://w3id.org/iomt-o/MovementClassification -->
+
+    <owl:NamedIndividual rdf:about="https://w3id.org/iomt-o/MovementClassification">
+        <rdf:type rdf:resource="https://w3id.org/iomt-o/Medical-Measurable-Property"/>
+        <iomt-o:is_indicator rdf:resource="http://purl.obolibrary.org/obo/DOID_535"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- https://w3id.org/iomt-o/MovementClassificationService -->
+
+    <owl:NamedIndividual rdf:about="https://w3id.org/iomt-o/MovementClassificationService">
+        <rdf:type rdf:resource="https://w3id.org/iomt-o/IoMT-Service"/>
+        <iomt-o:typeProtocol rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Bluetooth</iomt-o:typeProtocol>
+        <iomt-o:Qos rdf:datatype="http://www.w3.org/2001/XMLSchema#string">High</iomt-o:Qos>
+        <ssn:hasInput rdf:resource="https://w3id.org/iomt-o/BodyMovement"/>
+        <ssn:hasOutput rdf:resource="https://w3id.org/iomt-o/MovementClassification"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- https://w3id.org/iomt-o/OxygenFlow -->
+
+    <owl:NamedIndividual rdf:about="https://w3id.org/iomt-o/OxygenFlow">
+        <rdf:type rdf:resource="https://w3id.org/iomt-o/Medical-Measurable-Property"/>
+        <iomt-o:is_indicator rdf:resource="http://purl.obolibrary.org/obo/DOID_3083"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- https://w3id.org/iomt-o/OxygenMonitoringService -->
+
+    <owl:NamedIndividual rdf:about="https://w3id.org/iomt-o/OxygenMonitoringService">
+        <rdf:type rdf:resource="https://w3id.org/iomt-o/IoMT-Service"/>
+        <iomt-o:typeProtocol rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Bluetooth</iomt-o:typeProtocol>
+        <iomt-o:Qos rdf:datatype="http://www.w3.org/2001/XMLSchema#string">High</iomt-o:Qos>
+        <ssn:hasInput rdf:resource="https://w3id.org/iomt-o/BodyMovement"/>
+        <ssn:hasOutput rdf:resource="https://w3id.org/iomt-o/OxygenFlow"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- https://w3id.org/iomt-o/PatchAccelerometer -->
+
+    <owl:NamedIndividual rdf:about="https://w3id.org/iomt-o/PatchAccelerometer">
+        <rdf:type rdf:resource="https://w3id.org/iomt-o/Medical-Sensor"/>
+        <sosa:observes rdf:resource="https://w3id.org/iomt-o/BodyMovement"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- https://w3id.org/iomt-o/ThreeAxisAccelerometer -->
+
+    <owl:NamedIndividual rdf:about="https://w3id.org/iomt-o/ThreeAxisAccelerometer">
+        <rdf:type rdf:resource="https://w3id.org/iomt-o/Medical-Sensor"/>
+        <sosa:observes rdf:resource="https://w3id.org/iomt-o/BodyMovement"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- https://w3id.org/iomt-o/WearableBracelet -->
+
+    <owl:NamedIndividual rdf:about="https://w3id.org/iomt-o/WearableBracelet">
+        <rdf:type rdf:resource="https://w3id.org/iomt-o/Connected-Medical-Device"/>
+        <iomt-o:hasProtocol rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Bluetooth</iomt-o:hasProtocol>
+        <iomt-o:hasType rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Wearable</iomt-o:hasType>
+        <iomt-o:hasLocation rdf:datatype="http://www.w3.org/2001/XMLSchema#string">arm</iomt-o:hasLocation>
+        <sosa:hosts rdf:resource="https://w3id.org/iomt-o/ThreeAxisAccelerometer"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- https://w3id.org/iomt-o/WiFiPatch -->
+
+    <owl:NamedIndividual rdf:about="https://w3id.org/iomt-o/WiFiPatch">
+        <rdf:type rdf:resource="https://w3id.org/iomt-o/Connected-Medical-Device"/>
+        <iomt-o:hasType rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Wearable</iomt-o:hasType>
+        <iomt-o:hasProtocol rdf:datatype="http://www.w3.org/2001/XMLSchema#string">WiFi</iomt-o:hasProtocol>
+        <iomt-o:hasLocation rdf:datatype="http://www.w3.org/2001/XMLSchema#string">chest</iomt-o:hasLocation>
+        <sosa:hosts rdf:resource="https://w3id.org/iomt-o/PatchAccelerometer"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // Annotations
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+    <rdf:Description rdf:about="https://w3id.org/iomt-o">
+        <owl:versionInfo rdf:datatype="http://www.w3.org/2001/XMLSchema#string">1.0.0</owl:versionInfo>
+        <terms:creator xml:lang="en">Ghalia Merzougui</terms:creator>
+        <terms:title xml:lang="en">IoMT-o: an ontology for the Internet of Medical Things</terms:title>
+        <terms:description xml:lang="en">Reuses SOSA/SSN, W3C ORG and the Human Disease Ontology; four SWRL rules infer which connected medical devices are used for, or recommended for, a disease.</terms:description>
+        <terms:creator xml:lang="en">Souad Boudebza</terms:creator>
+        <rdfs:seeAlso rdf:resource="https://doi.org/10.5281/zenodo.23748641"/>
+    </rdf:Description>
+    
+
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // Rules
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+    <rdf:Description rdf:about="urn:swrl:var#service1">
+        <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#Variable"/>
+    </rdf:Description>
+    <rdf:Description rdf:about="urn:swrl:var#mp1">
+        <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#Variable"/>
+    </rdf:Description>
+    <rdf:Description rdf:about="urn:swrl:var#disease1">
+        <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#Variable"/>
+    </rdf:Description>
+    <rdf:Description rdf:about="urn:swrl:var#dmc1">
+        <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#Variable"/>
+    </rdf:Description>
+    <rdf:Description rdf:about="urn:swrl:var#ms1">
+        <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#Variable"/>
+    </rdf:Description>
+    <rdf:Description rdf:about="urn:swrl:var#prm1">
+        <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#Variable"/>
+    </rdf:Description>
+    <rdf:Description rdf:about="urn:swrl:var#protocol">
+        <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#Variable"/>
+    </rdf:Description>
+    <rdf:Description>
+        <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#Imp"/>
+        <swrl:body>
+            <rdf:Description>
+                <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#AtomList"/>
+                <rdf:rest>
+                    <rdf:Description>
+                        <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#AtomList"/>
+                        <rdf:rest>
+                            <rdf:Description>
+                                <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#AtomList"/>
+                                <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+                                <rdf:first>
+                                    <rdf:Description>
+                                        <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#IndividualPropertyAtom"/>
+                                        <swrl:propertyPredicate rdf:resource="https://w3id.org/iomt-o/is_indicator"/>
+                                        <swrl:argument2 rdf:resource="urn:swrl:var#disease1"/>
+                                        <swrl:argument1 rdf:resource="urn:swrl:var#mp1"/>
+                                    </rdf:Description>
+                                </rdf:first>
+                            </rdf:Description>
+                        </rdf:rest>
+                        <rdf:first>
+                            <rdf:Description>
+                                <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#IndividualPropertyAtom"/>
+                                <swrl:propertyPredicate rdf:resource="http://www.w3.org/ns/ssn/hasOutput"/>
+                                <swrl:argument2 rdf:resource="urn:swrl:var#mp1"/>
+                                <swrl:argument1 rdf:resource="urn:swrl:var#service1"/>
+                            </rdf:Description>
+                        </rdf:first>
+                    </rdf:Description>
+                </rdf:rest>
+                <rdf:first>
+                    <rdf:Description>
+                        <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#ClassAtom"/>
+                        <swrl:classPredicate rdf:resource="https://w3id.org/iomt-o/IoMT-Service"/>
+                        <swrl:argument1 rdf:resource="urn:swrl:var#service1"/>
+                    </rdf:Description>
+                </rdf:first>
+            </rdf:Description>
+        </swrl:body>
+        <swrl:head>
+            <rdf:Description>
+                <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#AtomList"/>
+                <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+                <rdf:first>
+                    <rdf:Description>
+                        <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#IndividualPropertyAtom"/>
+                        <swrl:propertyPredicate rdf:resource="https://w3id.org/iomt-o/applicableFor"/>
+                        <swrl:argument2 rdf:resource="urn:swrl:var#disease1"/>
+                        <swrl:argument1 rdf:resource="urn:swrl:var#service1"/>
+                    </rdf:Description>
+                </rdf:first>
+            </rdf:Description>
+        </swrl:head>
+    </rdf:Description>
+    <rdf:Description>
+        <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#Imp"/>
+        <swrl:body>
+            <rdf:Description>
+                <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#AtomList"/>
+                <rdf:rest>
+                    <rdf:Description>
+                        <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#AtomList"/>
+                        <rdf:first>
+                            <rdf:Description>
+                                <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#IndividualPropertyAtom"/>
+                                <swrl:propertyPredicate rdf:resource="http://www.w3.org/ns/sosa/hosts"/>
+                                <swrl:argument1 rdf:resource="urn:swrl:var#dmc1"/>
+                                <swrl:argument2 rdf:resource="urn:swrl:var#ms1"/>
+                            </rdf:Description>
+                        </rdf:first>
+                        <rdf:rest>
+                            <rdf:Description>
+                                <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#AtomList"/>
+                                <rdf:rest>
+                                    <rdf:Description>
+                                        <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#AtomList"/>
+                                        <rdf:first>
+                                            <rdf:Description>
+                                                <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#IndividualPropertyAtom"/>
+                                                <swrl:propertyPredicate rdf:resource="http://www.w3.org/ns/ssn/implements"/>
+                                                <swrl:argument1 rdf:resource="urn:swrl:var#ms1"/>
+                                                <swrl:argument2 rdf:resource="urn:swrl:var#service1"/>
+                                            </rdf:Description>
+                                        </rdf:first>
+                                        <rdf:rest>
+                                            <rdf:Description>
+                                                <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#AtomList"/>
+                                                <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+                                                <rdf:first>
+                                                    <rdf:Description>
+                                                        <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#IndividualPropertyAtom"/>
+                                                        <swrl:propertyPredicate rdf:resource="https://w3id.org/iomt-o/is_indicator"/>
+                                                        <swrl:argument2 rdf:resource="urn:swrl:var#disease1"/>
+                                                        <swrl:argument1 rdf:resource="urn:swrl:var#mp1"/>
+                                                    </rdf:Description>
+                                                </rdf:first>
+                                            </rdf:Description>
+                                        </rdf:rest>
+                                    </rdf:Description>
+                                </rdf:rest>
+                                <rdf:first>
+                                    <rdf:Description>
+                                        <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#IndividualPropertyAtom"/>
+                                        <swrl:propertyPredicate rdf:resource="http://www.w3.org/ns/ssn/hasOutput"/>
+                                        <swrl:argument2 rdf:resource="urn:swrl:var#mp1"/>
+                                        <swrl:argument1 rdf:resource="urn:swrl:var#service1"/>
+                                    </rdf:Description>
+                                </rdf:first>
+                            </rdf:Description>
+                        </rdf:rest>
+                    </rdf:Description>
+                </rdf:rest>
+                <rdf:first>
+                    <rdf:Description>
+                        <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#ClassAtom"/>
+                        <swrl:classPredicate rdf:resource="https://w3id.org/iomt-o/Connected-Medical-Device"/>
+                        <swrl:argument1 rdf:resource="urn:swrl:var#dmc1"/>
+                    </rdf:Description>
+                </rdf:first>
+            </rdf:Description>
+        </swrl:body>
+        <swrl:head>
+            <rdf:Description>
+                <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#AtomList"/>
+                <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+                <rdf:first>
+                    <rdf:Description>
+                        <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#IndividualPropertyAtom"/>
+                        <swrl:propertyPredicate rdf:resource="https://w3id.org/iomt-o/used_for"/>
+                        <swrl:argument2 rdf:resource="urn:swrl:var#disease1"/>
+                        <swrl:argument1 rdf:resource="urn:swrl:var#dmc1"/>
+                    </rdf:Description>
+                </rdf:first>
+            </rdf:Description>
+        </swrl:head>
+    </rdf:Description>
+    <rdf:Description>
+        <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#Imp"/>
+        <swrl:head>
+            <rdf:Description>
+                <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#AtomList"/>
+                <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+                <rdf:first>
+                    <rdf:Description>
+                        <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#IndividualPropertyAtom"/>
+                        <swrl:propertyPredicate rdf:resource="https://w3id.org/iomt-o/recommendedFor"/>
+                        <swrl:argument2 rdf:resource="urn:swrl:var#disease1"/>
+                        <swrl:argument1 rdf:resource="urn:swrl:var#dmc1"/>
+                    </rdf:Description>
+                </rdf:first>
+            </rdf:Description>
+        </swrl:head>
+        <swrl:body>
+            <rdf:Description>
+                <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#AtomList"/>
+                <rdf:rest>
+                    <rdf:Description>
+                        <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#AtomList"/>
+                        <rdf:rest>
+                            <rdf:Description>
+                                <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#AtomList"/>
+                                <rdf:rest>
+                                    <rdf:Description>
+                                        <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#AtomList"/>
+                                        <rdf:rest>
+                                            <rdf:Description>
+                                                <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#AtomList"/>
+                                                <rdf:first>
+                                                    <rdf:Description>
+                                                        <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#DatavaluedPropertyAtom"/>
+                                                        <swrl:argument2 rdf:datatype="http://www.w3.org/2001/XMLSchema#string">High</swrl:argument2>
+                                                        <swrl:propertyPredicate rdf:resource="https://w3id.org/iomt-o/Qos"/>
+                                                        <swrl:argument1 rdf:resource="urn:swrl:var#service1"/>
+                                                    </rdf:Description>
+                                                </rdf:first>
+                                                <rdf:rest>
+                                                    <rdf:Description>
+                                                        <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#AtomList"/>
+                                                        <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+                                                        <rdf:first>
+                                                            <rdf:Description>
+                                                                <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#DatavaluedPropertyAtom"/>
+                                                                <swrl:argument2 rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Wearable</swrl:argument2>
+                                                                <swrl:propertyPredicate rdf:resource="https://w3id.org/iomt-o/hasType"/>
+                                                                <swrl:argument1 rdf:resource="urn:swrl:var#dmc1"/>
+                                                            </rdf:Description>
+                                                        </rdf:first>
+                                                    </rdf:Description>
+                                                </rdf:rest>
+                                            </rdf:Description>
+                                        </rdf:rest>
+                                        <rdf:first>
+                                            <rdf:Description>
+                                                <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#IndividualPropertyAtom"/>
+                                                <swrl:propertyPredicate rdf:resource="https://w3id.org/iomt-o/applicableFor"/>
+                                                <swrl:argument2 rdf:resource="urn:swrl:var#disease1"/>
+                                                <swrl:argument1 rdf:resource="urn:swrl:var#service1"/>
+                                            </rdf:Description>
+                                        </rdf:first>
+                                    </rdf:Description>
+                                </rdf:rest>
+                                <rdf:first>
+                                    <rdf:Description>
+                                        <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#IndividualPropertyAtom"/>
+                                        <swrl:propertyPredicate rdf:resource="http://www.w3.org/ns/ssn/implements"/>
+                                        <swrl:argument1 rdf:resource="urn:swrl:var#ms1"/>
+                                        <swrl:argument2 rdf:resource="urn:swrl:var#service1"/>
+                                    </rdf:Description>
+                                </rdf:first>
+                            </rdf:Description>
+                        </rdf:rest>
+                        <rdf:first>
+                            <rdf:Description>
+                                <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#IndividualPropertyAtom"/>
+                                <swrl:propertyPredicate rdf:resource="http://www.w3.org/ns/sosa/hosts"/>
+                                <swrl:argument1 rdf:resource="urn:swrl:var#dmc1"/>
+                                <swrl:argument2 rdf:resource="urn:swrl:var#ms1"/>
+                            </rdf:Description>
+                        </rdf:first>
+                    </rdf:Description>
+                </rdf:rest>
+                <rdf:first>
+                    <rdf:Description>
+                        <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#ClassAtom"/>
+                        <swrl:classPredicate rdf:resource="https://w3id.org/iomt-o/Connected-Medical-Device"/>
+                        <swrl:argument1 rdf:resource="urn:swrl:var#dmc1"/>
+                    </rdf:Description>
+                </rdf:first>
+            </rdf:Description>
+        </swrl:body>
+    </rdf:Description>
+    <rdf:Description>
+        <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#Imp"/>
+        <swrl:head>
+            <rdf:Description>
+                <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#AtomList"/>
+                <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+                <rdf:first>
+                    <rdf:Description>
+                        <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#IndividualPropertyAtom"/>
+                        <swrl:propertyPredicate rdf:resource="http://www.w3.org/ns/ssn/implements"/>
+                        <swrl:argument1 rdf:resource="urn:swrl:var#ms1"/>
+                        <swrl:argument2 rdf:resource="urn:swrl:var#service1"/>
+                    </rdf:Description>
+                </rdf:first>
+            </rdf:Description>
+        </swrl:head>
+        <swrl:body>
+            <rdf:Description>
+                <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#AtomList"/>
+                <rdf:rest>
+                    <rdf:Description>
+                        <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#AtomList"/>
+                        <rdf:rest>
+                            <rdf:Description>
+                                <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#AtomList"/>
+                                <rdf:first>
+                                    <rdf:Description>
+                                        <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#ClassAtom"/>
+                                        <swrl:classPredicate rdf:resource="https://w3id.org/iomt-o/Medical-Sensor"/>
+                                        <swrl:argument1 rdf:resource="urn:swrl:var#ms1"/>
+                                    </rdf:Description>
+                                </rdf:first>
+                                <rdf:rest>
+                                    <rdf:Description>
+                                        <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#AtomList"/>
+                                        <rdf:rest>
+                                            <rdf:Description>
+                                                <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#AtomList"/>
+                                                <rdf:rest>
+                                                    <rdf:Description>
+                                                        <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#AtomList"/>
+                                                        <rdf:rest>
+                                                            <rdf:Description>
+                                                                <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#AtomList"/>
+                                                                <rdf:first>
+                                                                    <rdf:Description>
+                                                                        <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#DatavaluedPropertyAtom"/>
+                                                                        <swrl:propertyPredicate rdf:resource="https://w3id.org/iomt-o/hasProtocol"/>
+                                                                        <swrl:argument1 rdf:resource="urn:swrl:var#dmc1"/>
+                                                                        <swrl:argument2 rdf:resource="urn:swrl:var#protocol"/>
+                                                                    </rdf:Description>
+                                                                </rdf:first>
+                                                                <rdf:rest>
+                                                                    <rdf:Description>
+                                                                        <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#AtomList"/>
+                                                                        <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+                                                                        <rdf:first>
+                                                                            <rdf:Description>
+                                                                                <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#DatavaluedPropertyAtom"/>
+                                                                                <swrl:propertyPredicate rdf:resource="https://w3id.org/iomt-o/typeProtocol"/>
+                                                                                <swrl:argument2 rdf:resource="urn:swrl:var#protocol"/>
+                                                                                <swrl:argument1 rdf:resource="urn:swrl:var#service1"/>
+                                                                            </rdf:Description>
+                                                                        </rdf:first>
+                                                                    </rdf:Description>
+                                                                </rdf:rest>
+                                                            </rdf:Description>
+                                                        </rdf:rest>
+                                                        <rdf:first>
+                                                            <rdf:Description>
+                                                                <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#IndividualPropertyAtom"/>
+                                                                <swrl:propertyPredicate rdf:resource="http://www.w3.org/ns/ssn/hasInput"/>
+                                                                <swrl:argument2 rdf:resource="urn:swrl:var#prm1"/>
+                                                                <swrl:argument1 rdf:resource="urn:swrl:var#service1"/>
+                                                            </rdf:Description>
+                                                        </rdf:first>
+                                                    </rdf:Description>
+                                                </rdf:rest>
+                                                <rdf:first>
+                                                    <rdf:Description>
+                                                        <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#IndividualPropertyAtom"/>
+                                                        <swrl:propertyPredicate rdf:resource="http://www.w3.org/ns/sosa/observes"/>
+                                                        <swrl:argument1 rdf:resource="urn:swrl:var#ms1"/>
+                                                        <swrl:argument2 rdf:resource="urn:swrl:var#prm1"/>
+                                                    </rdf:Description>
+                                                </rdf:first>
+                                            </rdf:Description>
+                                        </rdf:rest>
+                                        <rdf:first>
+                                            <rdf:Description>
+                                                <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#IndividualPropertyAtom"/>
+                                                <swrl:propertyPredicate rdf:resource="http://www.w3.org/ns/sosa/hosts"/>
+                                                <swrl:argument1 rdf:resource="urn:swrl:var#dmc1"/>
+                                                <swrl:argument2 rdf:resource="urn:swrl:var#ms1"/>
+                                            </rdf:Description>
+                                        </rdf:first>
+                                    </rdf:Description>
+                                </rdf:rest>
+                            </rdf:Description>
+                        </rdf:rest>
+                        <rdf:first>
+                            <rdf:Description>
+                                <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#ClassAtom"/>
+                                <swrl:classPredicate rdf:resource="https://w3id.org/iomt-o/IoMT-Service"/>
+                                <swrl:argument1 rdf:resource="urn:swrl:var#service1"/>
+                            </rdf:Description>
+                        </rdf:first>
+                    </rdf:Description>
+                </rdf:rest>
+                <rdf:first>
+                    <rdf:Description>
+                        <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#ClassAtom"/>
+                        <swrl:classPredicate rdf:resource="https://w3id.org/iomt-o/Connected-Medical-Device"/>
+                        <swrl:argument1 rdf:resource="urn:swrl:var#dmc1"/>
+                    </rdf:Description>
+                </rdf:first>
+            </rdf:Description>
+        </swrl:body>
+    </rdf:Description>
+</rdf:RDF>
+
+
+
+<!-- Generated by the OWL API (version 1.3.8.1099) http://owlapi.sourceforge.net -->
+
