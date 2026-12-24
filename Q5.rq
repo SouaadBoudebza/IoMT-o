@@ -1,0 +1,5 @@
+PREFIX iomt: <https://w3id.org/iomt-o/>
+PREFIX sosa: <http://www.w3.org/ns/sosa/>
+PREFIX ssn: <http://www.w3.org/ns/ssn/>
+PREFIX obo: <http://purl.obolibrary.org/obo/>
+SELECT ?sensor (COUNT(DISTINCT ?service) AS ?n) WHERE { ?sensor a iomt:Medical-Sensor ; ssn:implements ?service . ?service a iomt:IoMT-Service . } GROUP BY ?sensor HAVING (COUNT(DISTINCT ?service) >= 2)

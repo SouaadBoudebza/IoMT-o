@@ -1,0 +1,5 @@
+PREFIX iomt: <https://w3id.org/iomt-o/>
+PREFIX sosa: <http://www.w3.org/ns/sosa/>
+PREFIX ssn: <http://www.w3.org/ns/ssn/>
+PREFIX obo: <http://purl.obolibrary.org/obo/>
+SELECT ?device WHERE { ?device a iomt:Connected-Medical-Device ; iomt:hasType ?t ; iomt:used_for obo:DOID_535 . FILTER(STR(?t) = "Wearable") }
